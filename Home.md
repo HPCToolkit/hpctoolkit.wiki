@@ -1,6 +1,14 @@
 # HPCToolkit Usage
 
 ## hpcrun
+- Specify output directory
+```
+ hpcrun -o <measurements-dir>
+```
+- List supported events (hundreds of CPU events)
+```
+ hpcrun -L
+```
 - GPU profiling
 ```
  hpcrun -e gpu=xxx <app> .... // xxx ∈ {nvidia,amd,opencl,level0}
@@ -25,9 +33,18 @@
 ```
 
 ## hpcstruct
-Analyze the binary of executables and its dependent libraries
+- Recommend: set `HPCTOOLKIT_HPCSTRUCT_CACHE` to store the analyzed binaries
+```
+ export HPCTOOLKIT_HPCSTRUCT_CACHE=<directory>
+```
+
+- Analyze the binary of executables and its dependent libraries
 ```
 hpcstruct <measurement_dir>
+```
+- Parse GPU CFG to recover loop structures and device calling context
+```
+ hpcstruct --gpucfg yes <measurements-dir>
 ```
 
 ## hpcprof
